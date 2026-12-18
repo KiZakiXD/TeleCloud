@@ -114,7 +114,7 @@ curl -X POST http://127.0.0.1:8793/api/db/restore \
 | `TELECLOUD_HOST` | `127.0.0.1` | Bind address |
 | `TELECLOUD_PORT` | `8793` | Port |
 | `TELECLOUD_DATA` | `./data` | Index + database directory. Back this up. |
-| `TELECLOUD_MAX_MB` | `200` | Max upload size |
+| `TELECLOUD_MAX_MB` | `250` | Max upload size |
 
 Without `TELECLOUD_KEYS` it runs in open dev mode and says so at
 startup. Set keys before exposing it anywhere.
