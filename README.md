@@ -146,4 +146,12 @@ brand/  logo and mark
 
 ## License
 
-MIT. Made by [@kizakixd](https://github.com/KiZakiXD).
+MIT.
+
+---
+
+**Maintained by [@kizakixd](https://github.com/KiZakiXD)**
+
+[GitHub](https://github.com/KiZakiXD) ·
+[Instagram](https://instagram.com/iamkizakixd) ·
+[Telegram](https://t.me/kizakixd)

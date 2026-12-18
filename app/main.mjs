@@ -8,7 +8,7 @@ const { server, vault, auth } = await createTeleCloud();
 server.listen(port, host, () => {
   console.log('');
   console.log('  TeleCloud — telegram-backed CDN + document database');
-  console.log('  by @kizakixd · github.com/KiZakiXD · instagram @iamkizakixd · telegram @kizakixd');
+  console.log('  maintained by @kizakixd');
   console.log(`  Panel  : http://${host}:${port}/`);
   console.log(`  Files  : http://${host}:${port}/f/<id>/<name>`);
   console.log(`  Driver : ${vault.driverKind}`
