@@ -1,0 +1,85 @@
+<!-- TeleCloud — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd · telegram @kizakixd) -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeleCloud</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<aside>
+  <div class="brand"><span class="mark">T</span><div>
+    <b>TeleCloud</b><small id="driver">checking driver...</small>
+  </div></div>
+  <nav>
+    <button data-view="files" class="active">Files</button>
+    <button data-view="database">Database</button>
+    <button data-view="setup">Setup</button>
+  </nav>
+  <div class="side-foot">
+    <label>API key<input id="key" type="password" placeholder="if required"></label>
+    <small>@kizakixd · github · instagram · telegram</small>
+  </div>
+</aside>
+<main>
+  <section id="view-files">
+    <div class="bar">
+      <h1>Files</h1>
+      <input id="search" placeholder="Search name">
+      <label class="check"><input id="private" type="checkbox"> private</label>
+      <label class="btn">Upload<input id="picker" type="file" multiple hidden></label>
+    </div>
+    <div id="drop">Drop files anywhere in this window. Big files are split into
+      chunks under Telegram's 20 MB download cap and stitched back on download.</div>
+    <p id="status"></p>
+    <table>
+      <thead><tr><th>Name</th><th>Size</th><th>Chunks</th><th>Visibility</th>
+      <th>Downloads</th><th>Link</th><th></th></tr></thead>
+      <tbody id="files"></tbody>
+    </table>
+  </section>
+  <section id="view-database" hidden>
+    <div class="bar"><h1>Database</h1><span id="collections"></span></div>
+    <div class="db-grid">
+      <div>
+        <label>Collection<input id="collection" value="notes"></label>
+        <label>Query (JSON)<textarea id="query" rows="4">{}</textarea></label>
+        <div class="row">
+          <button id="find">Find</button>
+          <button id="snapshot" class="ghost">Snapshot to Telegram</button>
+        </div>
+      </div>
+      <div>
+        <label>Insert document (JSON)<textarea id="doc" rows="4">{"title": "hello", "tags": ["first"]}</textarea></label>
+        <button id="insert">Insert</button>
+      </div>
+    </div>
+    <pre id="db-out">Results show here.</pre>
+  </section>
+  <section id="view-setup" hidden>
+    <div class="bar"><h1>Setup</h1></div>
+    <ol class="setup">
+      <li>Open <b>@BotFather</b> in Telegram, send <code>/newbot</code>, copy the token.</li>
+      <li>Create a <b>private channel</b> for storage. Add your bot as admin
+        (it needs permission to post and delete messages).</li>
+      <li>Get the channel id: forward a message from the channel to
+        <b>@userinfobot</b>, or read <code>chat.id</code> from
+        <code>getUpdates</code>. Channel ids look like <code>-1001234567890</code>.</li>
+      <li>Run with env:
+        <pre>TELEGRAM_BOT_TOKEN=123456:ABC... \
+TELECLOUD_CHAT_ID=-1001234567890 \
+TELECLOUD_KEYS="panel:long-secret:admin" \
+npm start</pre></li>
+      <li>Without a token TeleCloud runs on local disk instead, same API.
+        Fine for trying it out, pointless as a cloud.</li>
+    </ol>
+    <p class="note">Bot API limits are real: 50 MB upload per document,
+      20 MB download per file. Chunking works around the download cap.
+      This is your own channel and your own bot — keep the token secret,
+      anyone holding it controls the storage.</p>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

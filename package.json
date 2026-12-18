@@ -1,0 +1,14 @@
+{
+  "name": "telecloud",
+  "version": "1.0.0",
+  "description": "Telegram-backed file CDN and document database. Your channel is the storage.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node app/main.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check app/main.mjs && node --check web/app.js && node --test test/*.test.mjs"
+  },
+  "license": "MIT"
+}

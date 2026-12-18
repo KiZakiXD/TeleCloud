@@ -1,0 +1,78 @@
+/* TeleCloud — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd · telegram @kizakixd) */
+/* Telegram Desktop palette, dense tool layout, no decoration. */
+:root {
+  --bg: #0e1621; --panel: #17212b; --panel-2: #1c2937; --line: #242f3d;
+  --text: #fff; --muted: #708499; --accent: #2b5278; --link: #6ab3f3;
+  --danger: #ec3942;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.45 "Segoe UI", system-ui, sans-serif;
+  display: grid; grid-template-columns: 232px 1fr; min-height: 100vh;
+}
+aside {
+  background: var(--panel); border-right: 1px solid var(--line);
+  padding: 14px 10px; display: flex; flex-direction: column; gap: 18px;
+}
+.brand { display: flex; gap: 10px; align-items: center; padding: 2px 6px; }
+.brand b { font-size: 16px; display: block; }
+.brand small, .side-foot small { color: var(--muted); }
+.mark {
+  width: 38px; height: 38px; border-radius: 50%; background: var(--accent);
+  display: grid; place-items: center; font-weight: 700; font-size: 18px;
+}
+nav { display: grid; gap: 2px; }
+nav button {
+  text-align: left; background: none; border: 0; color: var(--text);
+  padding: 9px 10px; border-radius: 6px; cursor: pointer; font-size: 14px;
+}
+nav button:hover { background: var(--panel-2); }
+nav button.active { background: var(--accent); }
+.side-foot { margin-top: auto; display: grid; gap: 8px; }
+main { padding: 18px 22px 40px; min-width: 0; }
+.bar { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+.bar h1 { font-size: 17px; margin: 0; flex: 1; }
+label { display: grid; gap: 5px; font-size: 12px; color: var(--muted); }
+label.check { display: flex; gap: 6px; align-items: center; color: var(--text); }
+input, textarea {
+  background: var(--panel); color: var(--text); border: 1px solid var(--line);
+  border-radius: 6px; padding: 8px 10px; font: inherit;
+}
+textarea, pre, code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+button, .btn {
+  background: var(--accent); color: #fff; border: 0; border-radius: 6px;
+  padding: 8px 14px; cursor: pointer; font-size: 14px;
+}
+button.ghost { background: var(--panel-2); }
+button.danger { background: none; color: var(--danger); padding: 4px 8px; }
+#drop {
+  border: 1px dashed var(--line); border-radius: 8px; padding: 16px;
+  color: var(--muted); margin-bottom: 12px;
+}
+body.dragging #drop { border-color: var(--link); color: var(--text); }
+#status { color: var(--muted); min-height: 20px; font-family: ui-monospace, monospace; font-size: 13px; }
+table { width: 100%; border-collapse: collapse; }
+th {
+  text-align: left; color: var(--muted); font-weight: 500; font-size: 12px;
+  padding: 8px; border-bottom: 1px solid var(--line);
+}
+td { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.mono, .mono { font-family: ui-monospace, monospace; font-size: 13px; }
+td a { color: var(--link); text-decoration: none; word-break: break-all; }
+.db-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.db-grid > div { display: grid; gap: 10px; align-content: start; }
+.row { display: flex; gap: 8px; }
+pre {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 14px; overflow: auto; font-size: 13px; white-space: pre-wrap;
+}
+.setup { display: grid; gap: 12px; max-width: 720px; padding-left: 20px; }
+.setup pre { margin: 8px 0 0; }
+.note { color: var(--muted); max-width: 720px; }
+@media (max-width: 760px) {
+  body { grid-template-columns: 1fr; }
+  aside { border-right: 0; border-bottom: 1px solid var(--line); }
+  .db-grid { grid-template-columns: 1fr; }
+  table { font-size: 13px; }
+}
